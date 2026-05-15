@@ -1,0 +1,31 @@
+
+Analysis of Results
+
+This assignment shows that the custom implementations (MyArrayList and MyLinkedList) work the same and
+follow similar performances as the Java built-in ArrayList and LinkedList.
+For small lists (e.g., N = 10 or 100), all operations are very fast , taking less than 1 millisecond .
+However, as N increases, the time complexity are different.
+
+As the list size increases:
+    Array-based lists (ArrayList, MyArrayList) are faster for access and end insertions/removals,
+    but slower for start and random position operations because of shifting.
+
+    Linked lists (LinkedList, MyLinkedList) are better for insertions and deletions at the ends,
+     but slower for random access or value-based operations because of traversal.
+
+Difference between my implementation and BassiliChat or ChatGPT
+
+Difference 1) Index Handling in add(int index, E e)
+
+ In the AI-generated code from BassiliChat, the add(int index, E e) method handled only two cases :
+ inserting at the head and at the tail .It  missed the case where the list is empty.
+ As a result, if the list was empty and an element was inserted at index 0,
+ the method would attempt to access head.prev or tail.next before the node existed.This in return
+  would cause a error/ crash.
+
+
+Differnce 2) The use of Helper methods
+
+In tehai -genertaed code form Chat gpt , instead of the methods haveing the implemetai all in  1 methods
+the ai intodued a lot of helper mthosd complex methods into private helper functions for clarity and code reuse.
+making the code  better
